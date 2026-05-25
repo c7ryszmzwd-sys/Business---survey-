@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Survey — Buea, Cameroon</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3a;
+    --green-light: #2d9e57;
+    --green-pale: #e8f5ed;
+    --earth: #8B5E3C;
+    --earth-light: #c4894f;
+    --earth-pale: #fdf3ea;
+    --dark: #111a14;
+    --gray: #5a6b60;
+    --gray-light: #e4ebe6;
+    --white: #fafcfb;
+    --accent: #f0c040;
+  }
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–white);
+color: var(–dark);
+min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+background: var(–dark);
+padding: 60px 24px 50px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at 30% 50%, rgba(26,107,58,0.4) 0%, transparent 60%),
+radial-gradient(ellipse at 70% 50%, rgba(139,94,60,0.3) 0%, transparent 60%);
+}
+.hero-tag {
+display: inline-block;
+background: var(–accent);
+color: var(–dark);
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+padding: 6px 16px;
+border-radius: 20px;
+margin-bottom: 20px;
+position: relative;
+}
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(28px, 6vw, 52px);
+color: #fff;
+line-height: 1.15;
+position: relative;
+margin-bottom: 16px;
+}
+.hero h1 span { color: var(–accent); }
+.hero p {
+color: rgba(255,255,255,0.65);
+font-size: 15px;
+max-width: 480px;
+margin: 0 auto;
+line-height: 1.7;
+position: relative;
+}
+
+/* PROGRESS */
+.progress-wrap {
+background: var(–gray-light);
+padding: 16px 24px;
+display: flex;
+align-items: center;
+gap: 12px;
+position: sticky;
+top: 0;
+z-index: 100;
+border-bottom: 1px solid #d4ddd6;
+}
+.progress-bar {
+flex: 1;
+height: 6px;
+background: #cdd8ce;
+border-radius: 10px;
+overflow: hidden;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–green), var(–green-light));
+border-radius: 10px;
+transition: width 0.4s ease;
+width: 0%;
+}
+.progress-text {
+font-size: 12px;
+font-weight: 600;
+color: var(–gray);
+white-space: nowrap;
+}
+
+/* SURVEY TABS */
+.tab-bar {
+display: flex;
+border-bottom: 2px solid var(–gray-light);
+background: #fff;
+position: sticky;
+top: 53px;
+z-index: 99;
+}
+.tab-btn {
+flex: 1;
+padding: 16px 12px;
+border: none;
+background: none;
+cursor: pointer;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 13px;
+font-weight: 600;
+color: var(–gray);
+border-bottom: 3px solid transparent;
+margin-bottom: -2px;
+transition: all 0.25s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+.tab-btn.active {
+color: var(–green);
+border-bottom-color: var(–green);
+background: var(–green-pale);
+}
+.tab-btn .emoji { font-size: 18px; }
+
+/* FORM CONTAINER */
+.form-container {
+max-width: 680px;
+margin: 0 auto;
+padding: 32px 20px 80px;
+}
+
+.survey-section { display: none; }
+.survey-section.active { display: block; }
+
+/* SECTION HEADER */
+.section-header {
+margin-bottom: 32px;
+padding: 24px;
+border-radius: 16px;
+border-left: 5px solid;
+}
+.section-header.green {
+background: var(–green-pale);
+border-color: var(–green);
+}
+.section-header.earth {
+background: var(–earth-pale);
+border-color: var(–earth);
+}
+.section-header h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+margin-bottom: 8px;
+}
+.section-header.green h2 { color: var(–green); }
+.section-header.earth h2 { color: var(–earth); }
+.section-header p {
+font-size: 13px;
+color: var(–gray);
+line-height: 1.6;
+}
+
+/* QUESTION CARD */
+.q-card {
+background: #fff;
+border: 1.5px solid var(–gray-light);
+border-radius: 14px;
+padding: 22px 20px;
+margin-bottom: 16px;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+.q-card:focus-within {
+border-color: var(–green-light);
+box-shadow: 0 0 0 3px rgba(45,158,87,0.1);
+}
+.q-card.earth:focus-within {
+border-color: var(–earth-light);
+box-shadow: 0 0 0 3px rgba(139,94,60,0.1);
+}
+
+.q-number {
+display: inline-block;
+width: 26px;
+height: 26px;
+border-radius: 50%;
+font-size: 11px;
+font-weight: 700;
+text-align: center;
+line-height: 26px;
+margin-bottom: 10px;
+}
+.q-number.green { background: var(–green); color: #fff; }
+.q-number.earth { background: var(–earth); color: #fff; }
+
+.q-label {
+font-size: 15px;
+font-weight: 600;
+color: var(–dark);
+line-height: 1.5;
+margin-bottom: 14px;
+display: block;
+}
+.q-sublabel {
+font-size: 12px;
+color: var(–gray);
+margin-top: -10px;
+margin-bottom: 14px;
+display: block;
+}
+
+/* OPTIONS */
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option-label {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px 16px;
+border: 1.5px solid var(–gray-light);
+border-radius: 10px;
+cursor: pointer;
+transition: all 0.2s;
+font-size: 14px;
+color: var(–dark);
+}
+.option-label:hover { background: var(–green-pale); border-color: var(–green-light); }
+.option-label.earth:hover { background: var(–earth-pale); border-color: var(–earth-light); }
+.option-label input[type=“radio”],
+.option-label input[type=“checkbox”] { display: none; }
+.option-label .radio-dot {
+width: 18px; height: 18px;
+border: 2px solid #cdd8ce;
+border-radius: 50%;
+flex-shrink: 0;
+display: flex; align-items: center; justify-content: center;
+transition: all 0.2s;
+}
+.option-label .check-box {
+width: 18px; height: 18px;
+border: 2px solid #cdd8ce;
+border-radius: 5px;
+flex-shrink: 0;
+display: flex; align-items: center; justify-content: center;
+transition: all 0.2s;
+}
+.option-label input:checked ~ .radio-dot,
+.option-label input:checked ~ .check-box {
+border-color: var(–green);
+background: var(–green);
+}
+.option-label.earth input:checked ~ .radio-dot,
+.option-label.earth input:checked ~ .check-box {
+border-color: var(–earth);
+background: var(–earth);
+}
+.option-label input:checked ~ .radio-dot::after {
+content: ‘’;
+width: 6px; height: 6px;
+background: #fff;
+border-radius: 50%;
+}
+.option-label input:checked ~ .check-box::after {
+content: ‘✓’;
+color: #fff;
+font-size: 11px;
+font-weight: 700;
+}
+.option-label.selected-green {
+background: var(–green-pale);
+border-color: var(–green);
+font-weight: 500;
+}
+.option-label.selected-earth {
+background: var(–earth-pale);
+border-color: var(–earth);
+font-weight: 500;
+}
+
+/* SCALE */
+.scale-wrap { display: flex; gap: 6px; flex-wrap: wrap; }
+.scale-btn {
+width: 44px; height: 44px;
+border: 2px solid var(–gray-light);
+border-radius: 10px;
+background: none;
+cursor: pointer;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 600;
+font-size: 14px;
+color: var(–gray);
+transition: all 0.2s;
+}
+.scale-btn:hover { border-color: var(–green-light); color: var(–green); background: var(–green-pale); }
+.scale-btn.active-green { background: var(–green); border-color: var(–green); color: #fff; }
+.scale-btn.active-earth { background: var(–earth); border-color: var(–earth); color: #fff; }
+.scale-labels { display: flex; justify-content: space-between; margin-top: 8px; }
+.scale-labels span { font-size: 11px; color: var(–gray); }
+
+/* TEXT INPUT */
+.text-input, .select-input {
+width: 100%;
+padding: 12px 16px;
+border: 1.5px solid var(–gray-light);
+border-radius: 10px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+color: var(–dark);
+background: #fff;
+transition: border-color 0.2s;
+outline: none;
+}
+.text-input:focus, .select-input:focus { border-color: var(–green-light); }
+
+/* SUBMIT */
+.submit-btn {
+width: 100%;
+padding: 18px;
+border: none;
+border-radius: 14px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.25s;
+margin-top: 24px;
+letter-spacing: 0.3px;
+}
+.submit-btn.green {
+background: var(–green);
+color: #fff;
+}
+.submit-btn.green:hover { background: var(–green-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,107,58,0.3); }
+.submit-btn.earth {
+background: var(–earth);
+color: #fff;
+}
+.submit-btn.earth:hover { background: var(–earth-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(139,94,60,0.3); }
+
+/* THANK YOU */
+.thank-you {
+display: none;
+text-align: center;
+padding: 60px 24px;
+animation: fadeUp 0.5s ease;
+}
+.thank-you.show { display: block; }
+.thank-you .icon { font-size: 64px; margin-bottom: 20px; }
+.thank-you h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: 28px;
+color: var(–green);
+margin-bottom: 12px;
+}
+.thank-you p { color: var(–gray); font-size: 15px; line-height: 1.7; max-width: 400px; margin: 0 auto 24px; }
+.thank-you .restart-btn {
+display: inline-block;
+padding: 12px 28px;
+background: var(–green-pale);
+color: var(–green);
+border: 2px solid var(–green);
+border-radius: 10px;
+cursor: pointer;
+font-weight: 600;
+font-size: 14px;
+font-family: ‘DM Sans’, sans-serif;
+transition: all 0.2s;
+}
+
+/* DIVIDER */
+.divider {
+text-align: center;
+font-size: 11px;
+text-transform: uppercase;
+letter-spacing: 2px;
+color: var(–gray);
+margin: 28px 0 20px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.divider::before, .divider::after {
+content: ‘’; flex: 1; height: 1px; background: var(–gray-light);
+}
+
+/* REQUIRED STAR */
+.req { color: #e05050; margin-left: 2px; }
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.q-card { animation: fadeUp 0.3s ease both; }
+.q-card:nth-child(2) { animation-delay: 0.05s; }
+.q-card:nth-child(3) { animation-delay: 0.1s; }
+.q-card:nth-child(4) { animation-delay: 0.15s; }
+.q-card:nth-child(5) { animation-delay: 0.2s; }
+
+/* RESULTS PANEL */
+.results-panel {
+background: var(–dark);
+color: #fff;
+border-radius: 16px;
+padding: 28px 24px;
+margin-top: 40px;
+}
+.results-panel h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 20px;
+margin-bottom: 20px;
+color: var(–accent);
+}
+.result-item {
+margin-bottom: 16px;
+}
+.result-item .r-label {
+font-size: 12px;
+color: rgba(255,255,255,0.6);
+margin-bottom: 6px;
+}
+.result-item .r-bar-wrap {
+background: rgba(255,255,255,0.1);
+border-radius: 6px;
+height: 8px;
+overflow: hidden;
+}
+.result-item .r-bar {
+height: 100%;
+border-radius: 6px;
+background: linear-gradient(90deg, var(–green-light), var(–accent));
+transition: width 0.8s ease;
+}
+.result-item .r-val {
+font-size: 13px;
+font-weight: 600;
+margin-top: 4px;
+color: rgba(255,255,255,0.85);
+}
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-tag">🇨🇲 Buea, Cameroon — Market Research 2026</div>
+  <h1>Help Us Build <span>Better Businesses</span><br>For Our Community</h1>
+  <p>Two short surveys — one about fresh eru packs, one about sustainable animal feed. Your answers take 3 minutes and directly shape what we build for Buea.</p>
+</div>
+
+<!-- PROGRESS -->
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-text" id="progressText">0% complete</span>
+</div>
+
+<!-- TABS -->
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('eru')" id="tab-eru">
+    <span class="emoji">🌿</span> Eru Packs Survey
+  </button>
+  <button class="tab-btn" onclick="switchTab('bsf')" id="tab-bsf">
+    <span class="emoji">🪲</span> BSF Farming Survey
+  </button>
+</div>
+
+<div class="form-container">
+
+  <!-- ===================== ERU SURVEY ===================== -->
+
+  <div class="survey-section active" id="section-eru">
+
+```
+<div class="section-header green">
+  <h2>🌿 Fresh Eru Packs — Survey</h2>
+  <p>We're exploring launching pre-washed, pre-sliced eru and waterleaf packs in Buea. Your honest answers help us understand if this solves a real problem for you.</p>
+</div>
+
+<form id="eruForm">
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <span class="q-number green">1</span>
+    <label class="q-label">How often do you cook or eat eru at home? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_freq" value="Daily" required>
+        <span class="radio-dot"></span> Every day
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_freq" value="2-3 times a week">
+        <span class="radio-dot"></span> 2–3 times a week
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_freq" value="Once a week">
+        <span class="radio-dot"></span> Once a week
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_freq" value="Rarely">
+        <span class="radio-dot"></span> Rarely
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_freq" value="Never">
+        <span class="radio-dot"></span> I don't cook eru
+      </label>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <span class="q-number green">2</span>
+    <label class="q-label">What is your biggest problem when preparing eru? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_problem" value="Takes too long to wash and slice" required>
+        <span class="radio-dot"></span> Takes too long to wash and slice
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_problem" value="Hard to find fresh eru near me">
+        <span class="radio-dot"></span> Hard to find fresh eru near me
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_problem" value="I don't know how to slice it properly">
+        <span class="radio-dot"></span> I don't know how to slice it properly
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_problem" value="No problem, I manage fine">
+        <span class="radio-dot"></span> No problem, I manage fine
+      </label>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <span class="q-number green">3</span>
+    <label class="q-label">If clean, pre-sliced eru was packed in a zip-lock bag and delivered to you, would you buy it? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_buy" value="Yes definitely" required>
+        <span class="radio-dot"></span> Yes, definitely 🙋
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_buy" value="Maybe, depends on price">
+        <span class="radio-dot"></span> Maybe, depends on price
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_buy" value="Probably not">
+        <span class="radio-dot"></span> Probably not
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_buy" value="No, I prefer market">
+        <span class="radio-dot"></span> No, I prefer buying from the market
+      </label>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <span class="q-number green">4</span>
+    <label class="q-label">How much would you pay for a 2-portion eru pack (enough for one meal)? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_price" value="500-700 FCFA" required>
+        <span class="radio-dot"></span> 500 – 700 FCFA
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_price" value="800-1200 FCFA">
+        <span class="radio-dot"></span> 800 – 1,200 FCFA
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_price" value="1300-1500 FCFA">
+        <span class="radio-dot"></span> 1,300 – 1,500 FCFA
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_price" value="Above 1500 FCFA">
+        <span class="radio-dot"></span> Above 1,500 FCFA if quality is excellent
+      </label>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <span class="q-number green">5</span>
+    <label class="q-label">Where would you prefer to get your eru packs from? <span class="req">*</span></label>
+    <span class="q-sublabel">Select all that apply</span>
+    <div class="options">
+      <label class="option-label" onclick="markCheckbox(this,'green')">
+        <input type="checkbox" name="eru_channel" value="WhatsApp delivery">
+        <span class="check-box"></span> WhatsApp order + home delivery
+      </label>
+      <label class="option-label" onclick="markCheckbox(this,'green')">
+        <input type="checkbox" name="eru_channel" value="Local shop">
+        <span class="check-box"></span> Pick up from a local shop/boutique
+      </label>
+      <label class="option-label" onclick="markCheckbox(this,'green')">
+        <input type="checkbox" name="eru_channel" value="Supermarket">
+        <span class="check-box"></span> Supermarket shelf
+      </label>
+      <label class="option-label" onclick="markCheckbox(this,'green')">
+        <input type="checkbox" name="eru_channel" value="Market stall">
+        <span class="check-box"></span> Market stall/stand
+      </label>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <span class="q-number green">6</span>
+    <label class="q-label">What matters MOST to you when buying packed vegetables? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_concern" value="Freshness" required>
+        <span class="radio-dot"></span> Freshness & hygiene 🧼
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_concern" value="Price">
+        <span class="radio-dot"></span> Affordable price 💰
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_concern" value="Convenience">
+        <span class="radio-dot"></span> Convenience & delivery 🚴
+      </label>
+      <label class="option-label" onclick="markSelected(this,'green')">
+        <input type="radio" name="eru_concern" value="Pack size">
+        <span class="radio-dot"></span> Right portion/pack size 📦
+      </label>
+    </div>
+  </div>
+
+  <!-- Q7 Scale -->
+  <div class="q-card">
+    <span class="q-number green">7</span>
+    <label class="q-label">Rate your interest in a combo pack (eru + waterleaf together) from 1–5 <span class="req">*</span></label>
+    <div class="scale-wrap" id="eruScale">
+      <button type="button" class="scale-btn" onclick="setScale('eruScale',1,'green')">1</button>
+      <button type="button" class="scale-btn" onclick="setScale('eruScale',2,'green')">2</button>
+      <button type="button" class="scale-btn" onclick="setScale('eruScale',3,'green')">3</button>
+      <button type="button" class="scale-btn" onclick="setScale('eruScale',4,'green')">4</button>
+      <button type="button" class="scale-btn" onclick="setScale('eruScale',5,'green')">5</button>
+    </div>
+    <div class="scale-labels"><span>Not interested</span><span>Very interested</span></div>
+    <input type="hidden" name="eru_combo_interest" id="eruScaleVal">
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <span class="q-number green">8</span>
+    <label class="q-label">What area of Buea do you live or work in?</label>
+    <select class="select-input" name="eru_area">
+      <option value="">Select your area...</option>
+      <option>Molyko</option>
+      <option>Bonduma</option>
+      <option>Great Soppo</option>
+      <option>Small Soppo</option>
+      <option>Mile 16</option>
+      <option>Mile 17</option>
+      <option>Muea</option>
+      <option>Buea Town</option>
+      <option>Clerks Quarter</option>
+      <option>Other in Buea</option>
+      <option>Douala</option>
+      <option>Yaoundé</option>
+      <option>Other city</option>
+    </select>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <span class="q-number green">9</span>
+    <label class="q-label">Any other thoughts or suggestions? (Optional)</label>
+    <textarea class="text-input" name="eru_comment" rows="3" placeholder="Tell us anything — your feedback is gold..."></textarea>
+  </div>
+
+  <button type="submit" class="submit-btn green">Submit Eru Survey 🌿</button>
+</form>
+
+<div class="thank-you" id="eruThanks">
+  <div class="icon">🌿</div>
+  <h2>Thank You So Much!</h2>
+  <p>Your response has been recorded. You're helping build a better food business right here in Buea. We'll reach out when we launch!</p>
+  <button class="restart-btn" onclick="resetSurvey('eru')">Take Survey Again</button>
+</div>
+```
+
+  </div>
+
+  <!-- ===================== BSF SURVEY ===================== -->
+
+  <div class="survey-section" id="section-bsf">
+
+```
+<div class="section-header earth">
+  <h2>🪲 BSF Farming — Survey</h2>
+  <p>We're exploring producing Black Soldier Fly larvae as affordable, high-protein feed for poultry, fish, and pigs in the Buea area. Help us understand your needs.</p>
+</div>
+
+<form id="bsfForm">
+
+  <!-- Q1 -->
+  <div class="q-card earth">
+    <span class="q-number earth">1</span>
+    <label class="q-label">Do you currently raise any of the following animals? <span class="req">*</span></label>
+    <span class="q-sublabel">Select all that apply</span>
+    <div class="options">
+      <label class="option-label earth" onclick="markCheckbox(this,'earth')">
+        <input type="checkbox" name="bsf_animal" value="Chickens/Poultry">
+        <span class="check-box"></span> 🐔 Chickens / Poultry
+      </label>
+      <label class="option-label earth" onclick="markCheckbox(this,'earth')">
+        <input type="checkbox" name="bsf_animal" value="Fish">
+        <span class="check-box"></span> 🐟 Fish (pond farming)
+      </label>
+      <label class="option-label earth" onclick="markCheckbox(this,'earth')">
+        <input type="checkbox" name="bsf_animal" value="Pigs">
+        <span class="check-box"></span> 🐷 Pigs
+      </label>
+      <label class="option-label earth" onclick="markCheckbox(this,'earth')">
+        <input type="checkbox" name="bsf_animal" value="Goats/Sheep">
+        <span class="check-box"></span> 🐐 Goats / Sheep
+      </label>
+      <label class="option-label earth" onclick="markCheckbox(this,'earth')">
+        <input type="checkbox" name="bsf_animal" value="None currently">
+        <span class="check-box"></span> None currently but planning to
+      </label>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card earth">
+    <span class="q-number earth">2</span>
+    <label class="q-label">What is your biggest challenge with animal feed today? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_challenge" value="Too expensive" required>
+        <span class="radio-dot"></span> Commercial feed is too expensive 💸
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_challenge" value="Hard to find locally">
+        <span class="radio-dot"></span> Hard to find quality feed locally
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_challenge" value="Animals grow slowly">
+        <span class="radio-dot"></span> My animals grow too slowly
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_challenge" value="No challenge">
+        <span class="radio-dot"></span> No major challenge
+      </label>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card earth">
+    <span class="q-number earth">3</span>
+    <label class="q-label">Have you heard of Black Soldier Fly (BSF) larvae as animal feed before? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_awareness" value="Yes and I use it" required>
+        <span class="radio-dot"></span> Yes, and I already use it
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_awareness" value="Yes but never tried">
+        <span class="radio-dot"></span> Yes, but I've never tried it
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_awareness" value="Heard of it vaguely">
+        <span class="radio-dot"></span> I've heard of it vaguely
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_awareness" value="Never heard of it">
+        <span class="radio-dot"></span> Never heard of it before
+      </label>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card earth">
+    <span class="q-number earth">4</span>
+    <label class="q-label">If locally-produced BSF larvae could reduce your feed costs significantly, would you try it? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_try" value="Yes absolutely" required>
+        <span class="radio-dot"></span> Yes, absolutely 🙋
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_try" value="Yes if I see proof it works">
+        <span class="radio-dot"></span> Yes, but only if I see proof it works first
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_try" value="Not sure">
+        <span class="radio-dot"></span> Not sure
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_try" value="No">
+        <span class="radio-dot"></span> No, I'd stick to what I know
+      </label>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card earth">
+    <span class="q-number earth">5</span>
+    <label class="q-label">How much do you currently spend on animal feed per month? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_spend" value="Under 10,000 FCFA" required>
+        <span class="radio-dot"></span> Under 10,000 FCFA
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_spend" value="10,000 - 30,000 FCFA">
+        <span class="radio-dot"></span> 10,000 – 30,000 FCFA
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_spend" value="30,000 - 80,000 FCFA">
+        <span class="radio-dot"></span> 30,000 – 80,000 FCFA
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_spend" value="Above 80,000 FCFA">
+        <span class="radio-dot"></span> Above 80,000 FCFA
+      </label>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card earth">
+    <span class="q-number earth">6</span>
+    <label class="q-label">What form of BSF larvae would you prefer to buy? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_form" value="Fresh larvae" required>
+        <span class="radio-dot"></span> Fresh larvae (cheaper, short shelf-life)
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_form" value="Dried larvae">
+        <span class="radio-dot"></span> Dried larvae (longer shelf-life)
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_form" value="Larvae meal/powder">
+        <span class="radio-dot"></span> Larvae meal / powder (easiest to use)
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_form" value="Either is fine">
+        <span class="radio-dot"></span> Any form is fine
+      </label>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card earth">
+    <span class="q-number earth">7</span>
+    <label class="q-label">Would you also be interested in BSF frass (organic fertilizer) for your farm or garden? <span class="req">*</span></label>
+    <div class="options">
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_frass" value="Yes very interested" required>
+        <span class="radio-dot"></span> Yes, very interested 🌱
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_frass" value="Maybe">
+        <span class="radio-dot"></span> Maybe, tell me more
+      </label>
+      <label class="option-label earth" onclick="markSelected(this,'earth')">
+        <input type="radio" name="bsf_frass" value="No, just feed">
+        <span class="radio-dot"></span> No, I only need the feed
+      </label>
+    </div>
+  </div>
+
+  <!-- Q8 Scale -->
+  <div class="q-card earth">
+    <span class="q-number earth">8</span>
+    <label class="q-label">How urgently do you need a cheaper, local feed alternative right now? Rate 1–5 <span class="req">*</span></label>
+    <div class="scale-wrap" id="bsfScale">
+      <button type="button" class="scale-btn" onclick="setScale('bsfScale',1,'earth')">1</button>
+      <button type="button" class="scale-btn" onclick="setScale('bsfScale',2,'earth')">2</button>
+      <button type="button" class="scale-btn" onclick="setScale('bsfScale',3,'earth')">3</button>
+      <button type="button" class="scale-btn" onclick="setScale('bsfScale',4,'earth')">4</button>
+      <button type="button" class="scale-btn" onclick="setScale('bsfScale',5,'earth')">5</button>
+    </div>
+    <div class="scale-labels"><span>Not urgent</span><span>Extremely urgent</span></div>
+    <input type="hidden" name="bsf_urgency" id="bsfScaleVal">
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card earth">
+    <span class="q-number earth">9</span>
+    <label class="q-label">Where are you located? <span class="req">*</span></label>
+    <select class="select-input" name="bsf_area">
+      <option value="">Select your area...</option>
+      <option>Muea</option>
+      <option>Mile 16</option>
+      <option>Mile 17</option>
+      <option>Tole</option>
+      <option>Buea Town</option>
+      <option>Molyko</option>
+      <option>Ekona</option>
+      <option>Limbe</option>
+      <option>Muyuka</option>
+      <option>Kumba</option>
+      <option>Douala</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card earth">
+    <span class="q-number earth">10</span>
+    <label class="q-label">Would you like us to contact you when our BSF larvae supply is ready?</label>
+    <input type="text" class="text-input" name="bsf_contact" placeholder="Your WhatsApp number (optional)">
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card earth">
+    <span class="q-number earth">11</span>
+    <label class="q-label">Any questions or suggestions about BSF larvae farming? (Optional)</label>
+    <textarea class="text-input" name="bsf_comment" rows="3" placeholder="Your thoughts help us build the right product..."></textarea>
+  </div>
+
+  <button type="submit" class="submit-btn earth">Submit BSF Survey 🪲</button>
+</form>
+
+<div class="thank-you" id="bsfThanks">
+  <div class="icon">🪲</div>
+  <h2>Thank You!</h2>
+  <p>Your response has been saved. You're helping shape a more sustainable farming future right here in Cameroon. We'll be in touch soon!</p>
+  <button class="restart-btn" onclick="resetSurvey('bsf')">Take Survey Again</button>
+</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+  // Tab switching
+  function switchTab(tab) {
+    document.querySelectorAll('.survey-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + tab).classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+    updateProgress();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Mark radio selected
+  function markSelected(label, color) {
+    const name = label.querySelector('input').name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(i => {
+      i.closest('label').classList.remove('selected-green', 'selected-earth');
+    });
+    label.classList.add('selected-' + color);
+    updateProgress();
+  }
+
+  // Mark checkbox
+  function markCheckbox(label, color) {
+    setTimeout(() => {
+      const checked = label.querySelector('input').checked;
+      if (checked) label.classList.add('selected-' + color);
+      else label.classList.remove('selected-green', 'selected-earth');
+      updateProgress();
+    }, 10);
+  }
+
+  // Scale buttons
+  function setScale(groupId, val, color) {
+    const group = document.getElementById(groupId);
+    group.querySelectorAll('.scale-btn').forEach((btn, i) => {
+      btn.classList.remove('active-green', 'active-earth');
+      if (i < val) btn.classList.add('active-' + color);
+    });
+    document.getElementById(groupId + 'Val').value = val;
+    updateProgress();
+  }
+
+  // Progress bar
+  function updateProgress() {
+    const active = document.querySelector('.survey-section.active');
+    const radios = active.querySelectorAll('input[type="radio"][required]');
+    const radioNames = [...new Set([...radios].map(r => r.name))];
+    const answered = radioNames.filter(n => active.querySelector(`input[name="${n}"]:checked`)).length;
+    const pct = Math.round((answered / radioNames.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = pct + '% complete';
+  }
+
+  // Form submissions — store locally and show thank you
+  const eruData = [];
+  const bsfData = [];
+
+  document.getElementById('eruForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fd = new FormData(this);
+    const entry = {};
+    fd.forEach((v, k) => { entry[k] = entry[k] ? entry[k] + ', ' + v : v; });
+    eruData.push(entry);
+    this.style.display = 'none';
+    document.getElementById('eruThanks').classList.add('show');
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressText').textContent = '100% complete';
+    console.log('ERU Response:', entry);
+    showSummary();
+  });
+
+  document.getElementById('bsfForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fd = new FormData(this);
+    const entry = {};
+    fd.forEach((v, k) => { entry[k] = entry[k] ? entry[k] + ', ' + v : v; });
+    bsfData.push(entry);
+    this.style.display = 'none';
+    document.getElementById('bsfThanks').classList.add('show');
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressText').textContent = '100% complete';
+    console.log('BSF Response:', entry);
+  });
+
+  function resetSurvey(type) {
+    const form = document.getElementById(type + 'Form');
+    const thanks = document.getElementById(type + 'Thanks');
+    form.reset();
+    form.style.display = 'block';
+    thanks.classList.remove('show');
+    form.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected-green', 'selected-earth'));
+    form.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active-green', 'active-earth'));
+    updateProgress();
+  }
+
+  function showSummary() {
+    // Logged to console for now — in real deployment would send to backend
+    console.log('All ERU responses so far:', eruData);
+    console.log('All BSF responses so far:', bsfData);
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
